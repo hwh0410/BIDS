@@ -49,3 +49,6 @@ Python 3.10+、只用標準函式庫。命令於 repo 根目錄：
 
 ### P1.1 正式 GitHub CI 補驗（2026-12-31）
 PR [#1](https://github.com/hwh0410/BIDS/pull/1)，首版 commit 2a9931c、測試修正 commit 6b9d70a：首版 CI 因測試 fixture 非 ASCII bytes literal 發生 SyntaxError，已修正為 UTF-8 encode。GitHub Actions [run 52927557099](https://github.com/hwh0410/BIDS/actions/runs/52927557099) 的 unittest 步驟 **37 tests PASS**（既有 P0 16 + 新增 P1.1 21）；此為完整 repo 測試，而非僅本地隔離測試。所有真實官方 CSV 下載與資料值驗收依然 BLOCKED，切勿混為同一項驗收。
+
+## 真實資料補驗（2026-12-31，較新狀態）
+本文件上方是先前受阻之歷史紀錄。九份官方原件已透過使用者提供取得，真實縣市FIT風光權重及年度交叉驗證完成；詳見 [docs/15](15_P1_1_Real_Data_Audit.md)。原下載器未證明live連通；設備級、海上格網仍受阻。新命令 scripts/p11_real.py 處理實際CSV備註/別名及PDF核准表，舊原型仍保留。

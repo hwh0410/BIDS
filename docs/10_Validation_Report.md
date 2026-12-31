@@ -51,3 +51,6 @@ P1.1 本地隔離原型（2026-12-31）：21/21 新增 unittest PASS，模擬 no
 
 ### P1.1 正式 GitHub CI 補驗（2026-12-31）
 PR [#1](https://github.com/hwh0410/BIDS/pull/1)，首版 commit 2a9931c、測試修正 commit 6b9d70a：首版 CI 因測試 fixture 非 ASCII bytes literal 發生 SyntaxError，已修正為 UTF-8 encode。GitHub Actions [run 52927557099](https://github.com/hwh0410/BIDS/actions/runs/52927557099) 的 unittest 步驟 **37 tests PASS**（既有 P0 16 + 新增 P1.1 21）；此為完整 repo 測試，而非僅本地隔離測試。所有真實官方 CSV 下載與資料值驗收依然 BLOCKED，切勿混為同一項驗收。
+
+## P1.1 真實原件補驗（2026-12-31）
+實際九原檔執行 scripts/p11_real.py 成功，45本地 unittest PASS；76項同母體官方年/月容量比對PASS，台電躉購與全國比較為不同母體。衝突站月及場址小計差異記錄於 docs/15 及 audit.json。無模型訓練或氣象/高頻API實測。

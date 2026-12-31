@@ -5,6 +5,7 @@ on:
       - 'src/bids/**'
       - 'scripts/p11_spatial.py'
       - 'scripts/p11_download.py'
+      - 'scripts/p11_real.py'
       - 'tests/**'
       - '.github/workflows/p11-tests.yml'
   pull_request:

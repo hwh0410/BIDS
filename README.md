@@ -53,3 +53,6 @@ python scripts/p0_probe.py tp-generation --input data/sample/p0/tp-generation-ex
 
 ## P1.1 補充（2026-12-31）
 P1.1 2026-12-31：新增縣市光電躉購容量 ETL、白名單 CSV 下載器、嚴格 QA、容量權重、模擬 SVG、測試；見 docs/14_P1_1_Spatial_Capacity.md。官方原始 CSV 下載受阻，故無真實容量地圖或官方實數總量驗收。P1.1 部分完成，下一階段優先補實測。
+
+## P1.1 真實資料補驗（2026-12-31）
+已使用九份官方原始檔完成 FIT 縣市風光2014–2025容量權重與全國容量交叉驗證，見[真實資料稽核](docs/15_P1_1_Real_Data_Audit.md)及[公開衍生結果](data/derived/p11/README.md)。P1.1 縣市代理權重達成，設備級與分陸離岸全國區域存量仍待驗；P1.2 優先逐時風光/氣象資料，未訓練模型。

@@ -1,0 +1,168 @@
+{
+  "fit_years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "fit_records": 528,
+  "national_month_range": [
+    "200701",
+    "202610"
+  ],
+  "national_year_range": [
+    "2005",
+    "2025"
+  ],
+  "national_latest": {
+    "pv": "16335.644791",
+    "onshore_wind": "961.4022",
+    "offshore_wind": "4984.899",
+    "wind_unsplit": "5946.3012"
+  },
+  "annual_monthly_review": 0,
+  "annual_monthly_count": 76,
+  "wind_approval_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "wind_approval_rows": 396,
+  "pdf_checks": [
+    {
+      "year": 2015,
+      "member": "104年度各縣市太陽光電發電設備同意備案核准情形.pdf",
+      "reported_kw": "323124.48",
+      "difference_kw": "0.03"
+    },
+    {
+      "year": 2016,
+      "member": "105年度各縣市太陽光電發電設備同意備案核准情形.pdf",
+      "reported_kw": "482406.73",
+      "difference_kw": "0.03"
+    },
+    {
+      "year": 2017,
+      "member": "106年度各縣市太陽光電發電設備同意備案核准情形.pdf",
+      "reported_kw": "1203811.79",
+      "difference_kw": "0.04"
+    },
+    {
+      "year": 2018,
+      "member": "107年度各縣市太陽光電發電設備同意備案核准情形.pdf",
+      "reported_kw": "1854277.66",
+      "difference_kw": "0.02"
+    },
+    {
+      "year": 2019,
+      "member": "108年度各縣市太陽光電發電設備同意備案核准情形.pdf",
+      "reported_kw": "2170664.016",
+      "difference_kw": "0.000"
+    },
+    {
+      "year": 2020,
+      "member": "109年度各縣市太陽光電發電設備同意備案核准情形.pdf",
+      "reported_kw": "2766027.84",
+      "difference_kw": "0.03"
+    },
+    {
+      "year": 2021,
+      "member": "110年度各縣市太陽光電發電設備同意備案核准情形.pdf",
+      "reported_kw": "2403888.674",
+      "difference_kw": "0.001"
+    },
+    {
+      "year": 2022,
+      "member": "111年度各縣市太陽光電發電設備同意備案核准情形.pdf",
+      "reported_kw": "4103387.026",
+      "difference_kw": "0.000"
+    },
+    {
+      "year": 2023,
+      "member": "112年度各縣市太陽光電發電設備同意備案核准情形.pdf",
+      "reported_kw": "2164186.037",
+      "difference_kw": "0.000"
+    },
+    {
+      "year": 2024,
+      "member": "113年度各縣市太陽光電發電設備同意備案核准情形.pdf",
+      "reported_kw": "2004056.720",
+      "difference_kw": "0.000"
+    },
+    {
+      "year": 2025,
+      "member": "114年度各縣市太陽光電發電設備同意備案核准情形.pdf",
+      "reported_kw": "1513254.471",
+      "difference_kw": "0.000"
+    }
+  ],
+  "pv_approval_month_rows": 2904,
+  "site_count": 98,
+  "site_checks": [
+    {
+      "technology": "onshore_wind",
+      "listed_mw": "334.44",
+      "reported_mw": "332.94",
+      "difference_mw": "1.50"
+    },
+    {
+      "technology": "offshore_wind",
+      "listed_mw": "109.2",
+      "reported_mw": "109.2",
+      "difference_mw": "0.0"
+    },
+    {
+      "technology": "pv",
+      "listed_mw": "330.765",
+      "reported_mw": "330.763",
+      "difference_mw": "0.002"
+    },
+    {
+      "technology": "geothermal",
+      "listed_mw": "0.84",
+      "reported_mw": "0.84",
+      "difference_mw": "0.00"
+    }
+  ],
+  "chiayi_count": 79,
+  "chiayi_capacity_mw": "13.344750",
+  "chiayi_date_range": [
+    "2015-06-23",
+    "2023-11-15"
+  ],
+  "station_month_range": [
+    "201601",
+    "202611"
+  ],
+  "station_month_accepted": 4302,
+  "station_duplicate_groups": [
+    {
+      "period": "201606",
+      "raw_rows": [
+        80,
+        96
+      ]
+    },
+    {
+      "period": "201606",
+      "raw_rows": [
+        81,
+        97
+      ]
+    }
+  ]
+}

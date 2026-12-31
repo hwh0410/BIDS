@@ -49,3 +49,10 @@ python scripts/p0_probe.py tp-load --input data/sample/p0/tp-load-excerpt.json -
 
 ### P1.1 正式 GitHub CI 補驗（2026-12-31）
 PR [#1](https://github.com/hwh0410/BIDS/pull/1)，首版 commit 2a9931c、測試修正 commit 6b9d70a：首版 CI 因測試 fixture 非 ASCII bytes literal 發生 SyntaxError，已修正為 UTF-8 encode。GitHub Actions [run 52927557099](https://github.com/hwh0410/BIDS/actions/runs/52927557099) 的 unittest 步驟 **37 tests PASS**（既有 P0 16 + 新增 P1.1 21）；此為完整 repo 測試，而非僅本地隔離測試。所有真實官方 CSV 下載與資料值驗收依然 BLOCKED，切勿混為同一項驗收。
+
+## P1.1 真實資料補驗與最新跨對話交接（2026-12-31）
+基準 main b9d94a2（PR #1 已合併）。此次九份官方用戶提供原檔全讀、可重現 scripts/p11_real.py、tests/test_p11_real.py、衍生輸出 data/derived/p11、真實稽核 docs/15。2014–2025 FIT 22縣市×2能源528權重；2025 PV 14,504.284784 MW/全國15,474.019976、風4,071.7662/全國4,517.1962，跨母體僅覆蓋比例。76項年/月同口徑檢核通過，PDF 11份，站月衝突4列隔離、台電場址小計差異未修正。45本地 unittest PASS；GitHub CI 尚未獨立驗證。提交以本次 GitHub commit 為準。九份授權目錄已核，原始檔與明細不公開。
+
+**最新判定**：P1.1 縣市代理權重與來源稽核完成，真正全國設備位置、分陸離岸區域存量、歷史發布日期及 live API 未驗。無預測訓練。
+
+**下一件事 P1.2**：讀 AGENTS、README、docs/03、04、09、12、14、15；確認本次提交與CI。先下載 37331 真實歷史10min出力，確認單位/完整性/負載；輸入合法氣象觀測與歷史預報，保留 lead、availability。利用FIT縣市權重作代理而不是全國精確位置；不要拿核准流量或年末快照回填逐時。原始官方資料存 data/raw/p11，跑 python scripts/p11_real.py --raw data/raw/p11 --out data/raw/p11/output；原始檔 hash 見 manifest。若需求網格/陸離岸實際容量，先向官方取得真實位置與有效期。
