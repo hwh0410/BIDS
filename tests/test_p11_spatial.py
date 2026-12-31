@@ -19,7 +19,7 @@ class P11Tests(unittest.TestCase):
  def test_missing(self):
   for v in ('','-','NaN','inf','-10','wrong'):
    self.assertEqual(len(load(('年度,縣市,太陽光電躉購容量(KW)\n113,臺南市,'+v+'\n').encode())['errors']),1)
- def test_duplicates(self):self.assertEqual(len(load(RAW+b'113,臺南市,5\n')['errors']),1)
+ def test_duplicates(self):self.assertEqual(len(load(RAW+'113,臺南市,5\n'.encode())['errors']),1)
  def test_unknown_county(self):self.assertEqual(len(load('年度,縣市,太陽光電躉購容量(KW)\n113,全國,1\n'.encode())['errors']),1)
  def test_header_drift(self):
   with self.assertRaises(DataError):load(b'year,county,capacity\n113,A,1\n')
