@@ -39,4 +39,14 @@
 - [驗證標準](docs/10_Validation_Report.md)
 - [各階段可複製提示詞](docs/11_Phase_Prompts.md)
 
-**2026-12-31 狀態：** 僅完成專案研究規劃骨架，尚無資料串接、預測模型、調度演算法或部署。不可視為功能已完成。
+- [P0 MVP 決策與 P1 規格](docs/12_P0_MVP_Decision.md)
+- [P0 來源檢查操作指南](docs/13_P0_Probe_Guide.md)
+
+**2026-12-31 狀態：** P0 公開來源研究、兩個台電 JSON 回應稽核、離線 smoke probe 與測試已完成。歷史出力完整檔、氣象授權/API、同時負載及部分契約仍未驗證；P1 原型 Conditional GO。尚無正式時序資料集、預測、調度演算法或部署。
+
+離線快速檢查（Python 3.10+）：
+
+```sh
+python -m unittest discover -s tests -v
+python scripts/p0_probe.py tp-generation --input data/sample/p0/tp-generation-excerpt.json --input-kind public_excerpt
+```

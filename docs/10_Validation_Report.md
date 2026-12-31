@@ -17,3 +17,30 @@
 
 ## 階段完成條件
 P0：來源矩陣與關鍵 API 實測；P1：ETL／回測；P2：模型守恆測試；P3：調度可行性與 baseline；P4：現金流可核對；P5：部署與端到端驗收。
+
+## P0 執行紀錄（2026-12-31）
+
+| 項目 | 實際結果 | 判定 |
+|---|---|---|
+| 資料清冊／授權 | 實際回應 R、文件 D、阻塞 B、模擬 S 已區分；見 docs/03 | 文件完成 |
+| 8931 即時機組 JSON | 以公開查閱工具讀取官方 JSON，DateTime 2026-12-31T10:20:00；觀察 BOM、aaData、風光小計、缺容量與括號數值 | 回應已閱，非本機連續連線測試 |
+| 162595 系統供需 JSON | 以公開查閱工具讀取官方 JSON；curr_load=2989.2、publish_time 115.12.31(四)15:00，未證明量測時刻/單位 | 回應已閱，未可與前者對齊 |
+| 37331 歷史、19995 每日、160061 容量 | 官網資料下載連結已查；查閱工具無法取得檔案內容 | 未完成實際資料驗證 |
+| CWA 觀測／預報 | 官方目錄、REST guide、使用規範已核，未提供有效會員授權碼 | 未正式發出 API 請求 |
+| Open-Meteo | 規格、授權與預報/歷史模式區分已核；公開測試 GET 查閱工具不可取用 | 未取得完整 payload；無真實天氣回測 |
+| 策略與制度 | 已確認 2026-09-03 試行計畫改為同時間電價時段月結；完整最新契約待核 | 文件／範圍決策完成 |
+| Python 檢查程式 | Python 3.12.16，本機離線 16 項 unittest 通過，兩份真實公開摘錄 CLI exit 0、shape_ok；無外部依賴 | **PASS（離線）** |
+| 回測／實場／部署 | 無執行 | 不屬本次功能，不得標通過 |
+
+### 可重現測試（最後執行 2026-12-31 15:24 Asia/Taipei）
+
+```sh
+python -m unittest discover -s tests -v
+python scripts/p0_probe.py tp-generation --input data/sample/p0/tp-generation-excerpt.json --input-kind public_excerpt
+python scripts/p0_probe.py tp-load --input data/sample/p0/tp-load-excerpt.json --input-kind public_excerpt
+```
+
+- 16 tests：公開出力與負載摘錄、暫定時區、去除小計重計、缺容量、重複/缺小計、服務失敗、歷史候選格式/重複、氣象合成欄位/單位/長度/重複/缺測、BOM/錯誤 JSON、回應大小上限、NaN/缺失、免費服務使用授權 gate。皆 PASS。
+- 摘錄 SHA-256（**不是完整來源快照 hash**）：generation 82dcbd41f915b1504a8159d9cfe64663d4cae5e1708d1c3caa3fb6b8e3d5b4a0；load f41657975fc0cf594b2750b9dfac56494ff59d2763f6df2c5eeea60c9d0c69cb。樣本來源在 data/sample/p0/README.md。
+- 本次只有公開查閱工具取得這兩份端點內容、並以摘錄驗證程式；沒有本機對外完整下載或自動採集。歷史候選解析只用 simulated tests，未證明服務 schema；天氣候選亦 simulated。
+- P0 階段判定：**Conditional GO**；完成研究文件及可執行原型檢查，但關鍵 API 實測仍部分受阻，不能宣稱全部通過。P1 首先補驗未解除關卡，再決定真實資料或合成資料回測。詳見 docs/12、13。
