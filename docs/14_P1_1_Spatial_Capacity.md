@@ -45,3 +45,7 @@ Python 3.10+、只用標準函式庫。命令於 repo 根目錄：
 上面 retrieved-at 是示例占位；真實下載必須使用 manifest 的實際下載時間。tp_sites 目前**只有白名單下載**，尚未實作地理編碼或場址 CSV parser。離線程式測試涵蓋來源口徑、重複、缺值、單位、點位限制及安全模擬圖；本地額外完整原型通過21個新測試，本 GitHub 分支版本也有21個對應測試，待 GitHub Actions 確認 CI。
 
 **階段判定**：P1.1 程式框架與來源研究完成；真實縣市裝置容量/裝置級位置/實數地圖與官方容量核對 **BLOCKED**。P1.2 先補實際 CSV QA 再進行時序與天氣，不准把模擬數字當官方或把資料集頁面宣稱的涵蓋起點視為已成功下載。
+
+
+### P1.1 正式 GitHub CI 補驗（2026-12-31）
+PR [#1](https://github.com/hwh0410/BIDS/pull/1)，首版 commit 2a9931c、測試修正 commit 6b9d70a：首版 CI 因測試 fixture 非 ASCII bytes literal 發生 SyntaxError，已修正為 UTF-8 encode。GitHub Actions [run 52927557099](https://github.com/hwh0410/BIDS/actions/runs/52927557099) 的 unittest 步驟 **37 tests PASS**（既有 P0 16 + 新增 P1.1 21）；此為完整 repo 測試，而非僅本地隔離測試。所有真實官方 CSV 下載與資料值驗收依然 BLOCKED，切勿混為同一項驗收。

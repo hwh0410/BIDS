@@ -47,3 +47,7 @@ python scripts/p0_probe.py tp-load --input data/sample/p0/tp-load-excerpt.json -
 
 ## P1.1 補充（2026-12-31）
 P1.1 本地隔離原型（2026-12-31）：21/21 新增 unittest PASS，模擬 normalize/aggregate/SVG/crosscheck CLI 運作；scope mismatch 返回 NOT_COMPARABLE。原 P0 16 tests 未於此隔離工作環境聯合執行，GitHub CI 需另驗。官方台電 29936/17141 CSV 查閱 inaccessible，容器 DNS failed；真實來源資料/全縣市裝置容量、精確位置、實數 crosscheck 均未驗。見 docs/14。
+
+
+### P1.1 正式 GitHub CI 補驗（2026-12-31）
+PR [#1](https://github.com/hwh0410/BIDS/pull/1)，首版 commit 2a9931c、測試修正 commit 6b9d70a：首版 CI 因測試 fixture 非 ASCII bytes literal 發生 SyntaxError，已修正為 UTF-8 encode。GitHub Actions [run 52927557099](https://github.com/hwh0410/BIDS/actions/runs/52927557099) 的 unittest 步驟 **37 tests PASS**（既有 P0 16 + 新增 P1.1 21）；此為完整 repo 測試，而非僅本地隔離測試。所有真實官方 CSV 下載與資料值驗收依然 BLOCKED，切勿混為同一項驗收。
