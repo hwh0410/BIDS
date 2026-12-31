@@ -50,3 +50,6 @@
 python -m unittest discover -s tests -v
 python scripts/p0_probe.py tp-generation --input data/sample/p0/tp-generation-excerpt.json --input-kind public_excerpt
 ```
+
+## P1.1 補充（2026-12-31）
+P1.1 2026-12-31：新增縣市光電躉購容量 ETL、白名單 CSV 下載器、嚴格 QA、容量權重、模擬 SVG、測試；見 docs/14_P1_1_Spatial_Capacity.md。官方原始 CSV 下載受阻，故無真實容量地圖或官方實數總量驗收。P1.1 部分完成，下一階段優先補實測。
