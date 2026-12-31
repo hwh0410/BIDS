@@ -42,3 +42,10 @@ python scripts/p0_probe.py tp-load --input data/sample/p0/tp-load-excerpt.json -
 ```
 
 **交接規則：** 每階段完成後更新此區、實際測試及未驗證事項，不可只寫在對話。
+
+## P1.1 補充（2026-12-31）
+**2026-12-31 P1.1 新增交接（下列為較新狀態，前文 P0 狀態屬歷史）**：建立 feat/p1-1-spatial-capacity 分支，新增 scripts/p11_download.py、p11_spatial.py、src/bids/spatial.py、tests/test_p11_*、.github/workflows/p11-tests.yml、SIMULATED 範例及 docs/14。來源台電 29936/17141 及嘉義 52424 官方資料集/下載 URI 已核，CSV 查閱不可取；本地台電 API DNS failed，不代表服務停機。來源證據 D/B，沒有真實原始 CSV/真實容量數字，沒有設備地圖或全國容量實數比較。離線 21 個新測試於本地原型成功，GitHub CI 還需檢查；原 P0 測試本次隔離環境沒有聯合重跑。資料單位為 kW→MW，年份 ROC→AD，metadata hash/source/timestamp，scope 不同回傳 NOT_COMPARABLE。下一對話先讀 AGENTS、README、docs/03、04、09、12、14 與新程式，確認 PR/CI；首先在合法網路執行 python scripts/p11_download.py --source tp_fit_county --out data/raw/p11/tp_fit.csv；驗證 CSV 表頭、實際年份、縣市缺漏、重複、官方同母體比較；之後 P1.2 歷史發電量/天氣。公開 repo 禁止內部資料、客戶數據、金鑰；raw 僅 ignored data/raw。**P1.1 研究/程式完成，真實資料 gate BLOCKED。**
+
+
+### P1.1 正式 GitHub CI 補驗（2026-12-31）
+PR [#1](https://github.com/hwh0410/BIDS/pull/1)，首版 commit 2a9931c、測試修正 commit 6b9d70a：首版 CI 因測試 fixture 非 ASCII bytes literal 發生 SyntaxError，已修正為 UTF-8 encode。GitHub Actions [run 52927557099](https://github.com/hwh0410/BIDS/actions/runs/52927557099) 的 unittest 步驟 **37 tests PASS**（既有 P0 16 + 新增 P1.1 21）；此為完整 repo 測試，而非僅本地隔離測試。所有真實官方 CSV 下載與資料值驗收依然 BLOCKED，切勿混為同一項驗收。

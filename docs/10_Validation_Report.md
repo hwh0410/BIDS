@@ -44,3 +44,10 @@ python scripts/p0_probe.py tp-load --input data/sample/p0/tp-load-excerpt.json -
 - 摘錄 SHA-256（**不是完整來源快照 hash**）：generation 82dcbd41f915b1504a8159d9cfe64663d4cae5e1708d1c3caa3fb6b8e3d5b4a0；load f41657975fc0cf594b2750b9dfac56494ff59d2763f6df2c5eeea60c9d0c69cb。樣本來源在 data/sample/p0/README.md。
 - 本次只有公開查閱工具取得這兩份端點內容、並以摘錄驗證程式；沒有本機對外完整下載或自動採集。歷史候選解析只用 simulated tests，未證明服務 schema；天氣候選亦 simulated。
 - P0 階段判定：**Conditional GO**；完成研究文件及可執行原型檢查，但關鍵 API 實測仍部分受阻，不能宣稱全部通過。P1 首先補驗未解除關卡，再決定真實資料或合成資料回測。詳見 docs/12、13。
+
+## P1.1 補充（2026-12-31）
+P1.1 本地隔離原型（2026-12-31）：21/21 新增 unittest PASS，模擬 normalize/aggregate/SVG/crosscheck CLI 運作；scope mismatch 返回 NOT_COMPARABLE。原 P0 16 tests 未於此隔離工作環境聯合執行，GitHub CI 需另驗。官方台電 29936/17141 CSV 查閱 inaccessible，容器 DNS failed；真實來源資料/全縣市裝置容量、精確位置、實數 crosscheck 均未驗。見 docs/14。
+
+
+### P1.1 正式 GitHub CI 補驗（2026-12-31）
+PR [#1](https://github.com/hwh0410/BIDS/pull/1)，首版 commit 2a9931c、測試修正 commit 6b9d70a：首版 CI 因測試 fixture 非 ASCII bytes literal 發生 SyntaxError，已修正為 UTF-8 encode。GitHub Actions [run 52927557099](https://github.com/hwh0410/BIDS/actions/runs/52927557099) 的 unittest 步驟 **37 tests PASS**（既有 P0 16 + 新增 P1.1 21）；此為完整 repo 測試，而非僅本地隔離測試。所有真實官方 CSV 下載與資料值驗收依然 BLOCKED，切勿混為同一項驗收。
