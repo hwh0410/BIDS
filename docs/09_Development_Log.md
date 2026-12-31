@@ -56,3 +56,6 @@ PR [#1](https://github.com/hwh0410/BIDS/pull/1)，首版 commit 2a9931c、測試
 **最新判定**：P1.1 縣市代理權重與來源稽核完成，真正全國設備位置、分陸離岸區域存量、歷史發布日期及 live API 未驗。無預測訓練。
 
 **下一件事 P1.2**：讀 AGENTS、README、docs/03、04、09、12、14、15；確認本次提交與CI。先下載 37331 真實歷史10min出力，確認單位/完整性/負載；輸入合法氣象觀測與歷史預報，保留 lead、availability。利用FIT縣市權重作代理而不是全國精確位置；不要拿核准流量或年末快照回填逐時。原始官方資料存 data/raw/p11，跑 python scripts/p11_real.py --raw data/raw/p11 --out data/raw/p11/output；原始檔 hash 見 manifest。若需求網格/陸離岸實際容量，先向官方取得真實位置與有效期。
+
+### P1.1 真實資料 GitHub CI 與合併補驗（2026-12-31）
+PR [#2](https://github.com/hwh0410/BIDS/pull/2)、feature commit `f6a38bb`；GitHub Actions [52931496522](https://github.com/hwh0410/BIDS/actions/runs/52931496522) unit-tests workflow 及 `python -m unittest discover -s tests -v` 步驟成功，已合併 main `7b15884`。九檔真實 ETL 本地重跑兩個輸出目錄逐檔一致；CI 不含原件，並非線上真實資料下載實測。前文「CI 尚未獨立驗證」為合併前歷史狀態。原始檔仍留在受控 raw，不進 repo。
