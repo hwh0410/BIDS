@@ -1,0 +1,101 @@
+{
+  "national_month": {
+    "filename": "再生能源裝(設)置容量月資料(11510).csv",
+    "sha256": "de38ae0bf52da2395665e9e1ea205fd8d9d1127312089309f2b5439f759db2f8",
+    "bytes": 24534,
+    "source_url": "https://data.gov.tw/dataset/160061",
+    "provider": "經濟部能源署",
+    "data_kind": "official_user_supplied_snapshot",
+    "retrieved_at": null,
+    "raw_data_rows": 238,
+    "license_url": "https://data.gov.tw/license"
+  },
+  "national_year": {
+    "filename": "再生能源裝(設)置容量年資料(2025).csv",
+    "sha256": "9b689437fa92e2024a277dbdb2a466221ba6eb3dac9815c2e11797ff8206e6e2",
+    "bytes": 2785,
+    "source_url": "https://data.gov.tw/dataset/163718",
+    "provider": "經濟部能源署",
+    "data_kind": "official_user_supplied_snapshot",
+    "retrieved_at": null,
+    "raw_data_rows": 21,
+    "license_url": "https://data.gov.tw/license"
+  },
+  "sites": {
+    "filename": "台灣電力公司再生能源各場址資料.csv",
+    "sha256": "366e7f928e60c9c1dc531eb5d9f39b6f3b02c88417e7ac0edabc8dbbd14b49c6",
+    "bytes": 20057,
+    "source_url": "https://data.gov.tw/dataset/17141",
+    "provider": "台灣電力股份有限公司",
+    "data_kind": "official_user_supplied_snapshot",
+    "retrieved_at": null,
+    "raw_data_rows": 102,
+    "license_url": "https://data.gov.tw/license"
+  },
+  "fit": {
+    "filename": "台灣電力公司各縣市再生能源別購入情形.csv",
+    "sha256": "7571f7c3fb49c8211f8acd2eacf85678bd9ac8c5eedabe99a157f2381a94ae2b",
+    "bytes": 23905,
+    "source_url": "https://data.gov.tw/dataset/29936",
+    "provider": "台灣電力股份有限公司",
+    "data_kind": "official_user_supplied_snapshot",
+    "retrieved_at": null,
+    "raw_data_rows": 265,
+    "license_url": "https://data.gov.tw/license"
+  },
+  "chiayi": {
+    "filename": "嘉義市公有廳舍太陽能光電屋頂建置地點及發電量.csv",
+    "sha256": "fcd5abd301cbd973655ec0ee4a4427ff1c8ecd8cb9000cbdad353f04b88b4bf1",
+    "bytes": 7692,
+    "source_url": "https://data.gov.tw/dataset/52424",
+    "provider": "嘉義市政府",
+    "data_kind": "official_user_supplied_snapshot",
+    "retrieved_at": null,
+    "raw_data_rows": 79,
+    "license_url": "https://data.gov.tw/license"
+  },
+  "station_month": {
+    "filename": "台灣電力公司太陽光電發電量及平均單位裝置容量每日發電量統計表.csv",
+    "sha256": "14fa82f2daf353a49b9c9e1ac90826799d5c73187a5139affa390118a12aa558",
+    "bytes": 440706,
+    "source_url": "https://data.gov.tw/dataset/29938",
+    "provider": "台灣電力股份有限公司",
+    "data_kind": "official_user_supplied_snapshot",
+    "retrieved_at": null,
+    "raw_data_rows": 4306,
+    "license_url": "https://data.gov.tw/license"
+  },
+  "wind_approval": {
+    "filename": "經濟部能源署_各年度各縣市風力發電設備設置容量統計表-1130911.csv",
+    "sha256": "e48a3d94b6bbbb01e886269b71745c5a7bd9775b316faee5648be91150af7a37",
+    "bytes": 6562,
+    "source_url": "https://data.gov.tw/dataset/85762",
+    "provider": "經濟部能源署",
+    "data_kind": "official_user_supplied_snapshot",
+    "retrieved_at": null,
+    "raw_data_rows": 211,
+    "license_url": "https://data.gov.tw/license"
+  },
+  "generation": {
+    "filename": "發電量月資料(11510).csv",
+    "sha256": "35e319f940f58196ae28b4ee04985869136b197842c5185672bd951cd4174638",
+    "bytes": 132252,
+    "source_url": "https://data.gov.tw/dataset/112650",
+    "provider": "經濟部能源署",
+    "data_kind": "official_user_supplied_snapshot",
+    "retrieved_at": null,
+    "raw_data_rows": 238,
+    "license_url": "https://data.gov.tw/license"
+  },
+  "pv_approval": {
+    "filename": "經濟部能源署_各年度各縣市太陽光電發電設備同意備案核准情形-20260701.zip",
+    "sha256": "3a30e86b13079f2cbfb00eb9347f3a0100e2c13b01e69304513f8148418621fe",
+    "bytes": 989379,
+    "source_url": "https://data.gov.tw/dataset/16423",
+    "provider": "經濟部能源署",
+    "data_kind": "official_user_supplied_snapshot",
+    "retrieved_at": null,
+    "license_url": "https://data.gov.tw/license",
+    "pdf_count": 11
+  }
+}
